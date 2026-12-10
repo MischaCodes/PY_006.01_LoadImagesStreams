@@ -6,7 +6,7 @@ LoadImagesStreams. Neue Einträge oben anfügen (neuester zuerst).
 Format je Eintrag: Überschrift mit fortlaufender Nummer (absteigend) und
 Kurztitel, dann **Datum**, **Schweregrad**, ggf. **Commit**/**Version** und
 **Dateien**, gefolgt von **Symptom**, **Ursache**, **Behebung** – siehe die
-Geschwisterprojekte (z. B. `P002.01_ToolBox/Errors.md`) als Vorbild.
+Geschwisterprojekte (z. B. `PY_002.01_ToolBox/Errors.md`) als Vorbild.
 
 ---
 

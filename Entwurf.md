@@ -88,7 +88,7 @@ sichtbares Grau, das `base_theme.py` nur für normale Knöpfe vorsieht. Meldunge
 Tätigkeit gehen über `snackbar`/`set_status` links in die Statusleiste, der feste Zustand
 rechts steht in `MainWindow.activity`.
 
-Die Fundliste hat Mehrfachauswahl wie die Ergebnislisten in P001.01_FileManipulator
+Die Fundliste hat Mehrfachauswahl wie die Ergebnislisten in PY_001.01_FileManipulator
 (Klick, Strg/Umschalt, Strg+A, Esc, Entf und „Markierte entfernen (n)“ mit Rückfrage).
 `itemChanged` wertet nur die Haken-Spalte aus. Fortschritt kommt je Datei höchstens alle
 0,25 s (Errors.md Nr. 1).

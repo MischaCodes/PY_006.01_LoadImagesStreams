@@ -1,7 +1,7 @@
 """Gut sichtbare Bedienelemente in Hell und Dunkel: Checkboxen (auch in Listen und
 Tabellen), Radiobuttons, Scrollbalken und Schieberegler.
 
-Gemeinsame Datei aller MWG-Projekte – aus ``P000.01_ProjectTemplate/template/``
+Gemeinsame Datei aller MWG-Projekte – aus ``PY_000.01_ProjectTemplate/template/``
 kopieren, nicht abwandeln. Jede ``base_theme.py`` hängt ``LIGHT_QSS``/``DARK_QSS``
 von hier **als Letztes** an ihre eigenen Regeln an, damit diese Regeln gewinnen.
 

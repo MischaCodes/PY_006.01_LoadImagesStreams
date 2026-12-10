@@ -151,7 +151,7 @@ def test_status_updates_stay_cheap() -> None:
 
 
 def test_remove_marked_rows_single_and_bulk(monkeypatch) -> None:  # noqa: ANN001
-    """Wie P001.01: markierte Zeilen nach Rückfrage entfernen, einzeln und viele auf
+    """Wie PY_001.01: markierte Zeilen nach Rückfrage entfernen, einzeln und viele auf
     einmal (Strg+A); Knopf zeigt die Anzahl, Esc hebt die Markierung auf."""
     from PySide6.QtTest import QTest
     from PySide6.QtWidgets import QMessageBox

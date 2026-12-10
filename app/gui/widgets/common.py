@@ -1,7 +1,7 @@
 """Wiederverwendbare Bausteine fuer den Aufbau der Screen-Oberflaechen:
 ein fest gewaehlter Icon-Stil (qtawesome/mdi6), der Panel-Rahmen, die
 Sektionsueberschrift, kleine Formularhelfer, Tabellenspalten-Persistenz mit
-Fuellspalte (``persist_columns``, aus P003.03_VideoCatalogue) sowie der Zugriff
+Fuellspalte (``persist_columns``, aus PY_003.03_VideoCatalogue) sowie der Zugriff
 auf Statuszeile/Snackbar des Hauptfensters.
 """
 
@@ -125,7 +125,7 @@ _TABLES_STATE = "state.tables"
 class _StretchFiller(QObject):
     """Ersatz fuer ``QHeaderView.Stretch``, das beide Raender der Spalte gegen
     manuelles Verschieben sperrt (siehe STYLE_CHECKLIST.md, Abschnitt
-    Tabellenspalten; uebernommen aus P003.03_VideoCatalogue). ``column`` bleibt
+    Tabellenspalten; uebernommen aus PY_003.03_VideoCatalogue). ``column`` bleibt
     ``Interactive``; die Restbreite wird bei Resize/Show von Header oder Tabelle,
     beim Verstellen einer anderen Spalte und beim Auftauchen der Bildlaufleiste
     nachgezogen."""

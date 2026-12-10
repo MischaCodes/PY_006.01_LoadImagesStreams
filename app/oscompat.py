@@ -1,5 +1,5 @@
 """Kleine Hilfen, damit dieselbe App unter Windows 11 und Linux läuft – in allen
-MWG-Projekten gleich (aus ``P000.01_ProjectTemplate/template/`` kopieren, nicht
+MWG-Projekten gleich (aus ``PY_000.01_ProjectTemplate/template/`` kopieren, nicht
 abwandeln; siehe STYLE_CHECKLIST.md „Zwei Betriebssysteme“).
 
 * ``configure_runtime()`` – Windows-Voreinstellungen, einmal in ``main.py`` aufgerufen.

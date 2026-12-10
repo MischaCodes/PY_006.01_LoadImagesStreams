@@ -4,7 +4,7 @@ gleich (siehe STYLE_CHECKLIST.md „Daten“):
 * ``~/Workspace`` enthält nur Code und Dokumentation;
 * config.ini (von Hand gepflegt), state.ini (von der App geschrieben) und
   Datenbanken liegen im Datenordner des Projekts, Standard
-  ``~/Dataspace/<Projektname>/`` (z. B. ``~/Dataspace/P003.03_VideoCatalogue/``).
+  ``~/Dataspace/<Projektname>/`` (z. B. ``~/Dataspace/PY_003.03_VideoCatalogue/``).
   Der Projektname steht als ``PROJECT_NAME`` in ``app/__init__.py``;
 * der Datenordner ist im Screen „Einstellungen“ änderbar (Gruppe „Datenordner“,
   ``app/gui/widgets/data_dir_setting.py``). Weil er nicht in der config.ini stehen

@@ -18,7 +18,7 @@ Dieses Pflichtenheft beschreibt den geforderten bzw. umgesetzten Funktions-
 und Leistungsumfang von LoadImagesStreams. Der erste Entwurf steht in
 [Entwurf.md](Entwurf.md), behobene Fehler in [Errors.md](Errors.md).
 Gliederung nach dem gemeinsamen Schema der MWG-Python-Geschwisterprojekte
-(siehe `P000.01_ProjectTemplate/STYLE_CHECKLIST.md`). Anforderungen sind
+(siehe `PY_000.01_ProjectTemplate/STYLE_CHECKLIST.md`). Anforderungen sind
 mit **M** (Muss – zwingend), **S** (Soll – wichtig, vorgesehen) oder **K**
 (Kann – optional, spätere Ausbaustufe) priorisiert.
 
@@ -40,7 +40,7 @@ Ergänzungen des Auftraggebers vom selben Tag (Sperre und Statuszeile nach dem e
 - Da Bilder meist über `…page=nummer` aufgerufen werden, ist eine Seite von 1 bis zu einer
   Höchstnummer eingebbar.
 - Der Standard-Ablageordner liegt im Datenordner unter `~/Dataspace`.
-- Das Programm wird in das Rollout (`P000.11_RollOut`) aufgenommen.
+- Das Programm wird in das Rollout (`PY_000.11_RollOut`) aufgenommen.
 - Beim Herunterladen sind alle weiteren Eingaben zu sperren (/F42/).
 - Über alle Tätigkeiten ist in der Statuszeile eine Info auszugeben (/B40/).
 - Aus der Liste sind die Einträge löschbar, nicht nur einzeln, sondern auch in Masse, und
@@ -172,7 +172,7 @@ beschrieben.
 | Nr. | Prio | Anforderung |
 |-----|---|-------------|
 | /F40/ | M | Fundliste mit Haken, Art, Name, Größe (laut HTML), Lizenz, Adresse und Status. Filter nach Art und Suchtext, „Alle“/„Keine“ für die sichtbaren Zeilen, Zähler „n ausgewählt, m von k angezeigt“. |
-| /F41/ | M | Einträge der Fundliste lassen sich entfernen, einzeln oder viele auf einmal, wie in P001.01_FileManipulator: markieren per Klick, Strg+Klick, Umschalt+Klick oder Strg+A, Esc hebt die Markierung auf. Der flache Knopf „Markierte entfernen (n)“ mit Papierkorb-Symbol zeigt die Anzahl, Entf wirkt genauso. Eine Rückfrage nennt bis zu zehn Namen. Entfernt wird nur aus der Liste, Dateien und Verlauf bleiben unberührt. Während Suche oder Download gesperrt. |
+| /F41/ | M | Einträge der Fundliste lassen sich entfernen, einzeln oder viele auf einmal, wie in PY_001.01_FileManipulator: markieren per Klick, Strg+Klick, Umschalt+Klick oder Strg+A, Esc hebt die Markierung auf. Der flache Knopf „Markierte entfernen (n)“ mit Papierkorb-Symbol zeigt die Anzahl, Entf wirkt genauso. Eine Rückfrage nennt bis zu zehn Namen. Entfernt wird nur aus der Liste, Dateien und Verlauf bleiben unberührt. Während Suche oder Download gesperrt. |
 | /F42/ | M | „Herunterladen“ lädt alle angehakten, sichtbaren Zeilen in den Zielordner, mehrere gleichzeitig (Standard 4). Fortschritt je Zeile und gesamt, abbrechbar. Halbe Dateien bleiben nicht liegen (`.part`). Solange gesucht oder geladen wird, sind alle Eingaben gesperrt und sichtbar ausgegraut: Adresse, Seitenbereich, Filter, „Alle“/„Keine“, die Haken der Liste, „Herunterladen“ und die Navigationsleiste. Bedienbar bleiben „Abbrechen“, „Ordner öffnen“, das Blättern in der Liste und der Doppelklick zum Öffnen. |
 | /F43/ | M | Ein neuer Download leert zuerst die ganze Spalte „Status“ samt Farbe. „Status löschen (n)“ (Radiergummi-Symbol) bzw. die Rücktaste leert sie für die markierten Zeilen, ohne Rückfrage. Während Suche oder Download gesperrt. |
 | /F44/ | M | Unterordner je Seite einstellbar: keiner, Domain, Domain mit Datum. |
@@ -198,8 +198,8 @@ beschrieben.
 
 | Nr. | Daten |
 |-----|-------|
-| /D10/ | SQLite-Datenbank `loadimagesstreams.db` im Datenordner `~/Dataspace/P006.01_LoadImagesStreams/`. Tabelle `pages` (benutzte Seiten, `url` UNIQUE) und `downloads` (geladene Dateien, `url` UNIQUE, `sha256` indiziert). Schema in `app/db/schema.sql`, Migrationen über `PRAGMA user_version`. |
-| /D20/ | Geladene Dateien im Zielordner, Standard `~/Dataspace/P006.01_LoadImagesStreams/Ablage/`, darin `Bilder/`, `Videos/` und `Audio/` (/F45/) und je nach Einstellung ein Unterordner je Domain. |
+| /D10/ | SQLite-Datenbank `loadimagesstreams.db` im Datenordner `~/Dataspace/PY_006.01_LoadImagesStreams/`. Tabelle `pages` (benutzte Seiten, `url` UNIQUE) und `downloads` (geladene Dateien, `url` UNIQUE, `sha256` indiziert). Schema in `app/db/schema.sql`, Migrationen über `PRAGMA user_version`. |
+| /D20/ | Geladene Dateien im Zielordner, Standard `~/Dataspace/PY_006.01_LoadImagesStreams/Ablage/`, darin `Bilder/`, `Videos/` und `Audio/` (/F45/) und je nach Einstellung ein Unterordner je Domain. |
 | /D30/ | `config.ini` im Datenordner, geschrieben vom Screen „Einstellungen“: Ablage (Ordner, Ordner je Art, Unterordner, vorhandene Datei, Duplikate), Suche (Endungslisten, Linktiefe, Max. Seiten, Seiten-Parameter, höchste Seitennummer, yt-dlp, Vorauswahl), Größenfilter (Breite, Höhe, KB), Netz (User-Agent, Zeitlimit, gleichzeitige Downloads, Wiederholungen, robots.txt, Referer), Programme (ffmpeg, yt-dlp), Meldungsdauer. |
 | /D40/ | `state.ini` im Datenordner (nicht versioniert): Fenster, Dunkelmodus, Spaltenbreiten, letzte Adresse, Filter, Seitenbereich, Ansicht im Verlauf (Liste oder Vorschaubilder). |
 
@@ -264,7 +264,7 @@ Handelsüblicher Desktop-/Notebook-Rechner mit grafischer Oberfläche und Intern
 - Ausführung in einer virtuellen Umgebung (`.venv`).
 - Start unter Windows über `start.cmd` bzw. `.venv\Scripts\python main.py`, unter
   Linux über `./start.sh` bzw. `.venv/bin/python main.py`.
-- Rollout als PyInstaller-Programmdatei über `P000.11_RollOut/build_rollout.py LoadImagesStreams`.
+- Rollout als PyInstaller-Programmdatei über `PY_000.11_RollOut/build_rollout.py LoadImagesStreams`.
 
 ### 10.4 Produkt-Schnittstellen
 HTTP/HTTPS, Dateisystem (Zielordner, Datenordner), externe Programme ffmpeg und yt-dlp,
@@ -304,8 +304,8 @@ Standardbrowser und Dateimanager über `QDesktopServices`.
 
 ## 13. Ergänzungen
 
-- Vorbild für Aufbau und Einstellungen: P005.01_VideoMonitoring (`PARAMS` in `config.py`).
-- Rollout-Eintrag in `P000.11_RollOut/build_rollout.sh`.
+- Vorbild für Aufbau und Einstellungen: PY_005.01_VideoMonitoring (`PARAMS` in `config.py`).
+- Rollout-Eintrag in `PY_000.11_RollOut/build_rollout.sh`.
 
 ### Änderungsprotokoll
 
@@ -313,9 +313,9 @@ Standardbrowser und Dateimanager über `QDesktopServices`.
 |---------|-------|----------|
 | 1.0 | 2026-12-01 | Erste Fassung, vollständig umgesetzt. |
 | 1.1 | 2026-12-01 | Nach dem ersten Test: Eingaben während Suche und Download gesperrt (/F42/), Statuszeile mit Meldung zu jeder Tätigkeit und fester Zustandsanzeige (/B40/). |
-| 1.2 | 2026-12-01 | Nach dem zweiten Test: Einfrieren beim Download behoben (Errors.md Nr. 1), Wiederholung bei HTTP 429/503 (/F51/, Errors.md Nr. 2), Einträge der Fundliste entfernbar, einzeln und in Masse wie in P001.01 (/F41/). |
+| 1.2 | 2026-12-01 | Nach dem zweiten Test: Einfrieren beim Download behoben (Errors.md Nr. 1), Wiederholung bei HTTP 429/503 (/F51/, Errors.md Nr. 2), Einträge der Fundliste entfernbar, einzeln und in Masse wie in PY_001.01 (/F41/). |
 | 1.3 | 2026-12-01 | Nach dem dritten Test: Status beim neuen Download und für markierte Zeilen löschbar (/F43/), Verlauf mit Umbenennen, Löschen und Vorschaubildern (/F15/, /F17/), Meldung erreichter Höchstwerte (/F25/), Videos immer als mp4 (/F52/–/F54/), getrennte Ordner für Bilder, Videos und Audio (/F45/). |
-| 1.4 | 2026-12-10 | Lauffähig unter Windows 11 (ohne WSL2) und Linux aus demselben Quellbaum. Neu sind die gemeinsame Datei `app/oscompat.py` (unter Windows Unterprozesse ohne Konsolenfenster und mit UTF-8-Ausgabe, Befehlszeilen nach Windows-Regeln), das Startskript `start.cmd` und die VS-Code-Konfiguration für beide Systeme. Die Zeigerdatei des Datenordners liegt unter Windows in `%APPDATA%\MWG\dataspace.ini`. Dateinamen, die einem reservierten Windows-Gerätenamen entsprechen (`CON`, `NUL`, `COM1` …), bekommen ein „_“ vorangestellt. yt-dlp gibt seine Meldungen als UTF-8 aus. Mindestversion ist Python 3.14 (`requires-python`), weil der Code `except A, B:` ohne Klammern verwendet. |
+| 1.4 | 2026-12-10 | Lauffähig unter Windows 11 (ohne WSL2) und Linux aus demselben Quellbaum. Neu sind die gemeinsame Datei `app/oscompat.py` (unter Windows Unterprozesse ohne Konsolenfenster und mit UTF-8-Ausgabe, Befehlszeilen nach Windows-Regeln), das Startskript `start.cmd` und die VS-Code-Konfiguration für beide Systeme. Die Zeigerdatei des Datenordners liegt unter Windows in `%APPDATA%\MWG\dataspace.ini`. Dateinamen, die einem reservierten Windows-Gerätenamen entsprechen (`CON`, `NUL`, `COM1` …), bekommen ein „_“ vorangestellt. yt-dlp gibt seine Meldungen als UTF-8 aus. Mindestversion ist Python 3.14 (`requires-python`), weil der Code `except A, B:` ohne Klammern verwendet. Der Projektordner beginnt jetzt mit dem dreistelligen Sprachkürzel `PY_` (vorher `P`), ebenso Datenordner, `PROJECT_NAME` und GitHub-Repo. |
 
 ---
 
@@ -324,7 +324,7 @@ Standardbrowser und Dateimanager über `QDesktopServices`.
 | Begriff | Bedeutung |
 |---------|-----------|
 | DASH | Streaming-Verfahren mit Wiedergabeliste `.mpd`. |
-| Datenordner | `~/Dataspace/P006.01_LoadImagesStreams/` mit `config.ini`, `state.ini`, Datenbank und Standard-Ablage. |
+| Datenordner | `~/Dataspace/PY_006.01_LoadImagesStreams/` mit `config.ini`, `state.ini`, Datenbank und Standard-Ablage. |
 | HLS | Streaming-Verfahren mit Wiedergabeliste `.m3u8` und vielen kleinen Teilstücken. |
 | Linktiefe | Wie viele Link-Ebenen ab der Startseite mit durchsucht werden. |
 | Referer | HTTP-Kopfzeile mit der Seite, von der ein Abruf ausgeht. Manche Server liefern Bilder nur damit aus. |
