@@ -25,7 +25,7 @@ import sys
 
 # Variablen, die der Snap-VS-Code an sein Terminal (und damit auch an F5-
 # Debug-Starts) vererbt und die auf seine eigenen GTK/GIO-Bibliotheken und
-# -Schemas zeigen (Fix aus P001.01_FileManipulator, dort Errors.md Nr. 8).
+# -Schemas zeigen (Fix aus PY_001.01_FileManipulator, dort Errors.md Nr. 8).
 _SNAP_LEAKED_VARS = (
     "GTK_PATH",
     "GTK_EXE_PREFIX",

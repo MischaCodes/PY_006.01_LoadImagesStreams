@@ -64,5 +64,5 @@ Linux:
 
 `config.ini` (alle Einstellungen, vom Screen „Einstellungen“ geschrieben), `state.ini`,
 die Datenbank `loadimagesstreams.db` und standardmäßig die geladenen Dateien (`Ablage/`)
-liegen im Datenordner `~/Dataspace/P006.01_LoadImagesStreams/`. Der Ort ist im Screen
+liegen im Datenordner `~/Dataspace/PY_006.01_LoadImagesStreams/`. Der Ort ist im Screen
 „Einstellungen“ unter „Datenordner“ änderbar.

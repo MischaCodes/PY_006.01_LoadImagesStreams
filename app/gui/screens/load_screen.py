@@ -10,7 +10,7 @@ Ablauf:
 2. Die Tabelle zeigt alle Funde mit Haken. Schon früher geladene Dateien stehen als
    „schon geladen“ ohne Haken da (/F50/). Die Art-Filter und das Suchfeld blenden
    Zeilen aus. „Alle“/„Keine“ wirken nur auf sichtbare Zeilen. Zeilen lassen sich wie
-   in P001.01_FileManipulator (``row_actions.marked_delete_button``) markieren – Klick,
+   in PY_001.01_FileManipulator (``row_actions.marked_delete_button``) markieren – Klick,
    Strg+Klick, Umschalt+Klick, Strg+A, Esc hebt auf – und mit „Markierte entfernen (n)“
    bzw. Entf nach Rückfrage aus der Liste nehmen, einzeln oder viele auf einmal (/F41/).
 3. „Herunterladen“ lädt alle angehakten, sichtbaren Zeilen in den Zielordner aus den
@@ -187,7 +187,7 @@ class LoadScreen(QWidget):
         self.table.itemChanged.connect(
             lambda item: self._update_count() if item.column() == COL_CHECK else None
         )
-        # Markieren wie im Dateimanager (wie P001.01): Entf entfernt, Esc hebt auf. Fokus
+        # Markieren wie im Dateimanager (wie PY_001.01): Entf entfernt, Esc hebt auf. Fokus
         # nur per Klick, damit Tab die Liste zwischen den Eingabefeldern nicht anspringt.
         self.table.setFocusPolicy(Qt.FocusPolicy.ClickFocus)
         self.table.itemSelectionChanged.connect(self._update_remove)
@@ -543,7 +543,7 @@ class LoadScreen(QWidget):
     # ------------------------------------------------------------ Entfernen
     def eventFilter(self, watched: QObject, event: QEvent) -> bool:  # noqa: N802
         """Fundliste: Entf entfernt die markierten Zeilen, Esc hebt die Markierung auf
-        (wie ``_ResultsListView.keyPressEvent`` in P001.01)."""
+        (wie ``_ResultsListView.keyPressEvent`` in PY_001.01)."""
         if (
             watched is self.table
             and isinstance(event, QKeyEvent)
@@ -563,7 +563,7 @@ class LoadScreen(QWidget):
 
     def _remove_marked(self) -> None:
         """Fragt einmal für alle markierten Zeilen nach und nimmt sie aus der Liste
-        (wie ``delete_marked_rows`` in P001.01). Dateien und Verlauf bleiben unberührt."""
+        (wie ``delete_marked_rows`` in PY_001.01). Dateien und Verlauf bleiben unberührt."""
         rows = self._marked_rows()
         if self.busy:
             return
@@ -787,7 +787,7 @@ def _page_max_text(number: int) -> str:
 
 
 def _entries(count: int) -> str:
-    """„1 Eintrag“ bzw. „n Einträge“ (wie P001.01)."""
+    """„1 Eintrag“ bzw. „n Einträge“ (wie PY_001.01)."""
     return f"{count} Eintrag" if count == 1 else f"{count} Einträge"
 
 

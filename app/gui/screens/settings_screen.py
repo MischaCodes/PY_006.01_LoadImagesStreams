@@ -1,5 +1,5 @@
 """Screen „Einstellungen“ – Aufbau und Ablauf wie in allen MWG-Projekten
-(``app/gui/widgets/settings_form.py``, Vorbild P003.01_PersonalVideoRecorder,
+(``app/gui/widgets/settings_form.py``, Vorbild PY_003.01_PersonalVideoRecorder,
 siehe STYLE_CHECKLIST.md „Einstellungen“):
 
 - **Darstellung** – Hell-/Dunkelmodus (wirkt sofort) und Startfenster.

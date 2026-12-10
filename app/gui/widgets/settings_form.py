@@ -1,5 +1,5 @@
 """Gemeinsamer Aufbau des Screens „Einstellungen“ – in allen MWG-Projekten gleich
-(Vorbild: P003.01_PersonalVideoRecorder, siehe STYLE_CHECKLIST.md „Einstellungen“):
+(Vorbild: PY_003.01_PersonalVideoRecorder, siehe STYLE_CHECKLIST.md „Einstellungen“):
 
 * ein scrollbares Formular; oben die Gruppe „Darstellung“ (Dunkelmodus – wirkt
   sofort, ohne „Speichern“), darunter je Gruppe eine Überschrift
