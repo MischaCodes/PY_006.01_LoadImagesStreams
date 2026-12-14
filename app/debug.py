@@ -1,8 +1,8 @@
 """Zentrale, abschaltbare Debug-Logging-Konfiguration.
 
 Standardmaessig aus (nur Warnungen/Fehler auf dem Terminal). Aktivierbar ueber:
-  - Kommandozeile:      python3 main.py --debug
-  - Umgebungsvariable:  LOADIMAGESSTREAMS_DEBUG=1 python3 main.py
+  - Kommandozeile:      py main.py --debug
+  - Umgebungsvariable:  $env:LOADIMAGESSTREAMS_DEBUG = "1"; py main.py
 
 Bei aktivem Debug-Modus wird zusaetzlich zum Terminal in
 logs/loadimagesstreams_debug.log geschrieben (bei jedem Start neu, nicht angehaengt) -

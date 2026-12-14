@@ -1,6 +1,6 @@
-"""Kleine Hilfen, damit dieselbe App unter Windows 11 und Linux läuft – in allen
-MWG-Projekten gleich (aus ``PY_000.01_ProjectTemplate/template/`` kopieren, nicht
-abwandeln; siehe STYLE_CHECKLIST.md „Zwei Betriebssysteme“).
+"""Kleine Windows-Hilfen – in allen MWG-Projekten gleich (aus
+``PY_000.01_ProjectTemplate/template/`` kopieren, nicht abwandeln). Seit 2026-12-14
+laufen die Apps nur noch unter Windows 11.
 
 * ``configure_runtime()`` – Windows-Voreinstellungen, einmal in ``main.py`` aufgerufen.
   Für alle ``subprocess``-Aufrufe der App:
@@ -17,10 +17,10 @@ abwandeln; siehe STYLE_CHECKLIST.md „Zwei Betriebssysteme“).
   Konsole (PyInstaller ``--windowed``) hat keine; jede Ausgabe (``print``, uvicorn,
   Logging auf die Konsole) liefe sonst auf einen Fehler. Sie gehen dann ins Leere.
 * ``split_command()`` – eine von Hand eingetragene Befehlszeile in Programm und
-  Argumente zerlegen; unter Windows bleiben die Backslashes in Pfaden erhalten.
+  Argumente zerlegen; Backslashes in Pfaden bleiben erhalten.
   ``quote_arg()`` ist das Gegenstück zum Zusammensetzen einer solchen Zeile.
 * ``detached_kwargs()`` – ``subprocess.Popen``-Argumente für ein Programm, das die
-  App überleben soll (Linux: eigene Sitzung, Windows: eigene Prozessgruppe).
+  App überleben soll (eigene Prozessgruppe).
 
 Was nur ein Projekt betrifft (Systembefehle, Geräte, Rechte), gehört nicht hierher,
 sondern nach ``app/platform/`` des Projekts. Nur Standardbibliothek.
@@ -34,21 +34,17 @@ import subprocess
 import sys
 from typing import Any
 
-WINDOWS = sys.platform == "win32"
-
-# Werte aus der Windows-API (in ``subprocess`` nur unter Windows definiert)
+# Werte aus der Windows-API
 _CREATE_NEW_PROCESS_GROUP = 0x00000200
 _CREATE_NO_WINDOW = 0x08000000
 
 
 def configure_runtime() -> None:
-    """Windows: ``subprocess.Popen`` (und damit ``run``, ``check_output`` …) startet
-    Programme standardmäßig ohne Konsolenfenster und liest Text als UTF-8 (fehlerhafte
-    Bytes werden ersetzt); ausdrücklich gesetzte ``creationflags``/``encoding``/
-    ``errors`` bleiben. Fehlende Standardausgaben werden ersetzt (siehe oben). Unter
-    Linux und bei wiederholtem Aufruf ändert sich nichts."""
-    if not WINDOWS:
-        return
+    """``subprocess.Popen`` (und damit ``run``, ``check_output`` …) startet Programme
+    standardmäßig ohne Konsolenfenster und liest Text als UTF-8 (fehlerhafte Bytes
+    werden ersetzt); ausdrücklich gesetzte ``creationflags``/``encoding``/``errors``
+    bleiben. Fehlende Standardausgaben werden ersetzt (siehe oben). Bei wiederholtem
+    Aufruf ändert sich nichts."""
     for name in ("stdout", "stderr"):
         if getattr(sys, name) is None:
             setattr(sys, name, open(os.devnull, "w", encoding="utf-8"))  # noqa: SIM115
@@ -72,12 +68,9 @@ def configure_runtime() -> None:
 
 
 def split_command(text: str) -> list[str]:
-    """Befehlszeile → Liste wie für ``subprocess``. Linux: Shell-Regeln (``shlex``).
-    Windows: Leerzeichen trennen, ``"…"`` hält zusammen, ``\\`` bleibt stehen
-    (``C:\\Program Files\\…`` in Anführungszeichen). ``ValueError`` bei offenem
-    Anführungszeichen."""
-    if not WINDOWS:
-        return shlex.split(text)
+    """Befehlszeile → Liste wie für ``subprocess``: Leerzeichen trennen, ``"…"`` hält
+    zusammen, ``\\`` bleibt stehen (``C:\\Program Files\\…`` in Anführungszeichen).
+    ``ValueError`` bei offenem Anführungszeichen."""
     if text.count('"') % 2:
         raise ValueError("Anführungszeichen nicht geschlossen")
     parts = shlex.split(text, posix=False)
@@ -85,16 +78,12 @@ def split_command(text: str) -> list[str]:
 
 
 def quote_arg(text: str) -> str:
-    """Ein Argument so schreiben, dass ``split_command`` es wieder als eines liest.
-    Linux: ``shlex.quote``. Windows: in ``"…"``, wenn es Leerzeichen enthält oder leer ist."""
-    if not WINDOWS:
-        return shlex.quote(text)
+    """Ein Argument so schreiben, dass ``split_command`` es wieder als eines liest: in
+    ``"…"``, wenn es Leerzeichen enthält oder leer ist."""
     return f'"{text}"' if not text or any(c.isspace() for c in text) else text
 
 
 def detached_kwargs() -> dict[str, Any]:
     """Argumente für ``subprocess.Popen``, damit das Programm unabhängig von der App
     weiterläuft (und ein Strg+C im Terminal der App es nicht mit beendet)."""
-    if WINDOWS:
-        return {"creationflags": _CREATE_NEW_PROCESS_GROUP | _CREATE_NO_WINDOW}
-    return {"start_new_session": True}
+    return {"creationflags": _CREATE_NEW_PROCESS_GROUP | _CREATE_NO_WINDOW}

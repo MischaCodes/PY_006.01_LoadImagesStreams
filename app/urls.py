@@ -92,7 +92,7 @@ def file_name(url: str) -> str:
 
 
 def safe_name(name: str, max_len: int = 150) -> str:
-    """Dateiname ohne Zeichen, die Linux oder Windows verbieten, gekürzt (Endung bleibt);
+    """Dateiname ohne Zeichen, die Windows verbietet, gekürzt (Endung bleibt);
     ein unter Windows reservierter Gerätename bekommt ein „_“ davor."""
     cleaned = _UNSAFE.sub("_", name).strip(" .")
     if cleaned.split(".", 1)[0].upper() in _RESERVED:

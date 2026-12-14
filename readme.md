@@ -16,48 +16,22 @@ und `yt-dlp` (per Skript eingebettete Videos).
 
 ## Einrichten
 
-Windows (PowerShell):
-
 ```powershell
 py -m venv .venv
 .venv\Scripts\pip install -e . --group dev
 ```
 
-Linux:
-
-```bash
-python3 -m venv .venv
-.venv/bin/pip install -e . --group dev
-```
-
 ## Starten
-
-Windows (PowerShell):
 
 ```powershell
 .\start.cmd            # oder:  .venv\Scripts\python main.py
 .\start.cmd --debug    # ausfuehrliche Debug-Ausgaben + logs\loadimagesstreams_debug.log
 ```
 
-Linux:
-
-```bash
-./start.sh            # oder:  .venv/bin/python main.py
-./start.sh --debug    # ausfuehrliche Debug-Ausgaben + logs/loadimagesstreams_debug.log
-```
-
 ## Prüfen
-
-Windows (PowerShell):
 
 ```powershell
 .venv\Scripts\ruff check .; .venv\Scripts\pyright; .venv\Scripts\pytest
-```
-
-Linux:
-
-```bash
-.venv/bin/ruff check . && .venv/bin/pyright && .venv/bin/pytest
 ```
 
 ## Laufzeitdaten

@@ -4,7 +4,7 @@
         {
             "label": "Run LoadImagesStreams",
             "type": "shell",
-            "command": "${workspaceFolder}/.venv/bin/python3",
+            "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
             "args": ["main.py"],
             "options": {
                 "cwd": "${workspaceFolder}"
@@ -17,15 +17,12 @@
                 "reveal": "always",
                 "panel": "dedicated"
             },
-            "problemMatcher": [],
-            "windows": {
-                "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe"
-            }
+            "problemMatcher": []
         },
         {
             "label": "Ruff: Check",
             "type": "shell",
-            "command": "${workspaceFolder}/.venv/bin/ruff",
+            "command": "${workspaceFolder}\\.venv\\Scripts\\ruff.exe",
             "args": ["check", "."],
             "options": {
                 "cwd": "${workspaceFolder}"
@@ -45,15 +42,12 @@
                     "code": 4,
                     "message": 5
                 }
-            },
-            "windows": {
-                "command": "${workspaceFolder}\\.venv\\Scripts\\ruff.exe"
             }
         },
         {
             "label": "Ruff: Fix",
             "type": "shell",
-            "command": "${workspaceFolder}/.venv/bin/ruff",
+            "command": "${workspaceFolder}\\.venv\\Scripts\\ruff.exe",
             "args": ["check", "--fix", "."],
             "options": {
                 "cwd": "${workspaceFolder}"
@@ -62,15 +56,12 @@
                 "reveal": "silent",
                 "panel": "shared"
             },
-            "problemMatcher": [],
-            "windows": {
-                "command": "${workspaceFolder}\\.venv\\Scripts\\ruff.exe"
-            }
+            "problemMatcher": []
         },
         {
             "label": "Ruff: Format",
             "type": "shell",
-            "command": "${workspaceFolder}/.venv/bin/ruff",
+            "command": "${workspaceFolder}\\.venv\\Scripts\\ruff.exe",
             "args": ["format", "."],
             "options": {
                 "cwd": "${workspaceFolder}"
@@ -79,15 +70,12 @@
                 "reveal": "silent",
                 "panel": "shared"
             },
-            "problemMatcher": [],
-            "windows": {
-                "command": "${workspaceFolder}\\.venv\\Scripts\\ruff.exe"
-            }
+            "problemMatcher": []
         },
         {
             "label": "Pyright: Type Check",
             "type": "shell",
-            "command": "${workspaceFolder}/.venv/bin/pyright",
+            "command": "${workspaceFolder}\\.venv\\Scripts\\pyright.exe",
             "args": ["."],
             "options": {
                 "cwd": "${workspaceFolder}"
@@ -96,10 +84,7 @@
                 "reveal": "silent",
                 "panel": "shared"
             },
-            "problemMatcher": [],
-            "windows": {
-                "command": "${workspaceFolder}\\.venv\\Scripts\\pyright.exe"
-            }
+            "problemMatcher": []
         }
     ]
 }

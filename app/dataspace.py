@@ -1,19 +1,19 @@
 """Ablage der Laufzeitdaten außerhalb der Entwicklungsumgebung – in allen MWG-Projekten
 gleich (siehe STYLE_CHECKLIST.md „Daten“):
 
-* ``~/Workspace`` enthält nur Code und Dokumentation;
+* der Code-Ordner (``D:\\MWG\\Python``) enthält nur Code und Dokumentation;
 * config.ini (von Hand gepflegt), state.ini (von der App geschrieben) und
   Datenbanken liegen im Datenordner des Projekts, Standard
-  ``~/Dataspace/<Projektname>/`` (z. B. ``~/Dataspace/PY_003.03_VideoCatalogue/``).
+  ``%USERPROFILE%\\Dataspace\\<Projektname>`` (z. B.
+  ``%USERPROFILE%\\Dataspace\\PY_003.03_VideoCatalogue``).
   Der Projektname steht als ``PROJECT_NAME`` in ``app/__init__.py``;
 * der Datenordner ist im Screen „Einstellungen“ änderbar (Gruppe „Datenordner“,
   ``app/gui/widgets/data_dir_setting.py``). Weil er nicht in der config.ini stehen
-  kann, die selbst darin liegt, merkt ihn eine Zeigerdatei
-  ``~/.config/MWG/dataspace.ini``, unter Windows ``%APPDATA%\\MWG\\dataspace.ini``
+  kann, die selbst darin liegt, merkt ihn eine Zeigerdatei ``%APPDATA%\\MWG\\dataspace.ini``
   (Abschnitt ``[ordner]``, ein Eintrag je Projekt; fehlt er, gilt der Standard).
   Ein neuer Ort gilt nach einem Neustart;
-* die Umgebungsvariable ``MWG_DATASPACE`` ersetzt ``~/Dataspace`` und legt auch die
-  Zeigerdatei dorthin – die Tests setzen sie in ``tests/conftest.py`` auf ein
+* die Umgebungsvariable ``MWG_DATASPACE`` ersetzt ``%USERPROFILE%\\Dataspace`` und legt
+  auch die Zeigerdatei dorthin – die Tests setzen sie in ``tests/conftest.py`` auf ein
   Wegwerf-Verzeichnis, damit sie nie echte Daten lesen oder schreiben.
 
 Der Ordner wird beim Import angelegt, damit jedes Schreiben (state.ini, neue
@@ -27,7 +27,6 @@ import configparser
 import os
 import shutil
 import sqlite3
-import sys
 from collections.abc import Callable
 from pathlib import Path
 
@@ -48,10 +47,7 @@ def pointer_file() -> Path:
     """Zeigerdatei mit den geänderten Datenordnern (siehe Modul-Docstring)."""
     if os.environ.get(ENV_VAR):
         return dataspace_root() / "dataspace.ini"
-    if sys.platform == "win32":
-        config_home = os.environ.get("APPDATA") or Path.home() / "AppData" / "Roaming"
-    else:
-        config_home = os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config"
+    config_home = os.environ.get("APPDATA") or Path.home() / "AppData" / "Roaming"
     return Path(config_home).expanduser() / "MWG" / "dataspace.ini"
 
 
@@ -84,7 +80,7 @@ def resolve(raw: str) -> Path:
 
 
 def display_text(path: Path) -> str:
-    """Pfad zum Anzeigen/Eintragen: im Home-Verzeichnis als ``~/…`` (Windows ``~\\…``)."""
+    """Pfad zum Anzeigen/Eintragen: im Home-Verzeichnis als ``~\\…``."""
     path = path.expanduser()
     home = Path.home()
     if not path.is_relative_to(home):

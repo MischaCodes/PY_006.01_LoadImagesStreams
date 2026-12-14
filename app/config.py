@@ -171,7 +171,7 @@ PARAMS: dict[tuple[str, str], Param] = {
         "0", "int", "Kleinere Dateien werden nicht gespeichert, in KB (0 = alle).", 0, 1_000_000
     ),
     ("netz", "user_agent"): Param(
-        "Mozilla/5.0 (X11; Linux x86_64) LoadImagesStreams/1.0",
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) LoadImagesStreams/1.0",
         "str",
         "Kennung, mit der sich das Programm bei den Servern meldet.",
     ),

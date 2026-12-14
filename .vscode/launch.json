@@ -5,14 +5,11 @@
             "name": "LoadImagesStreams (main.py)",
             "type": "debugpy",
             "request": "launch",
-            "python": "${workspaceFolder}/.venv/bin/python3",
+            "python": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
             "program": "${workspaceFolder}/main.py",
             "console": "integratedTerminal",
             "justMyCode": true,
-            "cwd": "${workspaceFolder}",
-            "windows": {
-                "python": "${workspaceFolder}\\.venv\\Scripts\\python.exe"
-            }
+            "cwd": "${workspaceFolder}"
         }
     ]
 }

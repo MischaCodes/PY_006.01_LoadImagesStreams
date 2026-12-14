@@ -13,76 +13,20 @@ Aufbau:
     app/settings.py         Einstellungs-Persistenz (state.ini)
 
 Debug-Ausgabe auf dem Terminal (standardmaessig aus):
-    python3 main.py --debug
-    LOADIMAGESSTREAMS_DEBUG=1 python3 main.py
+    py main.py --debug
+    $env:LOADIMAGESSTREAMS_DEBUG = "1"; py main.py
 """
 
 from __future__ import annotations
 
 import argparse
-import os
 import sys
-
-# Variablen, die der Snap-VS-Code an sein Terminal (und damit auch an F5-
-# Debug-Starts) vererbt und die auf seine eigenen GTK/GIO-Bibliotheken und
-# -Schemas zeigen (Fix aus PY_001.01_FileManipulator, dort Errors.md Nr. 8).
-_SNAP_LEAKED_VARS = (
-    "GTK_PATH",
-    "GTK_EXE_PREFIX",
-    "GTK_IM_MODULE_FILE",
-    "GSETTINGS_SCHEMA_DIR",
-    "GIO_MODULE_DIR",
-    "GDK_PIXBUF_MODULE_FILE",
-    "GDK_PIXBUF_MODULEDIR",
-    "LOCPATH",
-)
-
-
-def clean_snap_environment() -> None:
-    """Setzt eine vom Snap-VS-Code vererbte Umgebung auf die des Systems zurück.
-
-    Sonst lädt Qt über diese Variablen GTK-Teile aus dem Snap, die gegen die
-    GNOME-Schemas des Systems scheitern ("... does not contain a key named
-    'antialiasing'") - GLib bricht dann den ganzen Prozess hart ab. Muss vor
-    dem ersten PySide6-Import laufen; außerhalb des Snaps ändert sich nichts.
-    """
-    orig_data = os.environ.get("XDG_DATA_DIRS_VSCODE_SNAP_ORIG")
-    if orig_data is None:
-        return
-    os.environ["XDG_DATA_DIRS"] = orig_data
-    orig_config = os.environ.get("XDG_CONFIG_DIRS_VSCODE_SNAP_ORIG")
-    if orig_config is not None:
-        os.environ["XDG_CONFIG_DIRS"] = orig_config
-    for name in _SNAP_LEAKED_VARS:
-        os.environ.pop(name, None)
-
-
-def clean_frozen_environment() -> None:
-    """Gibt gestarteten Fremdprogrammen die Bibliothekspfade des Systems zurück.
-
-    Die PyInstaller-Programmdatei setzt ``LD_LIBRARY_PATH`` auf ihren Ordner
-    ``_internal``; geerbt davon scheitern von hier gestartete Programme (z. B.
-    der PDF-Betrachter Papers: "libpango-1.0.so.0: failed to map segment").
-    Der Dynamic Linker liest die Variable nur beim Programmstart, die App selbst
-    ist davon also nicht betroffen. Außerhalb der Programmdatei ändert sich nichts.
-    """
-    if not getattr(sys, "frozen", False):
-        return
-    orig = os.environ.get("LD_LIBRARY_PATH_ORIG")
-    if orig is None:
-        os.environ.pop("LD_LIBRARY_PATH", None)
-    else:
-        os.environ["LD_LIBRARY_PATH"] = orig
-
-
-clean_snap_environment()
-clean_frozen_environment()
 
 from app.oscompat import configure_runtime  # noqa: E402 - nur Standardbibliothek
 
 configure_runtime()  # Windows: ohne Konsolenfenster, Ausgaben als UTF-8
 
-from PySide6.QtWidgets import QApplication  # noqa: E402 - erst nach der Bereinigung
+from PySide6.QtWidgets import QApplication  # noqa: E402 - erst nach configure_runtime
 
 from app.debug import configure_logging, env_debug_enabled  # noqa: E402
 

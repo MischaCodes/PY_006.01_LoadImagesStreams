@@ -1,6 +1,6 @@
 @echo off
-rem Startet LoadImagesStreams unter Windows mit dem projekteigenen venv - unabhaengig davon,
-rem aus welchem Verzeichnis heraus das Skript aufgerufen wird (Gegenstueck zu start.sh).
+rem Startet LoadImagesStreams mit dem projekteigenen venv - unabhaengig davon, aus welchem
+rem Verzeichnis heraus das Skript aufgerufen wird.
 rem Zusaetzliche Argumente (z.B. --debug) werden durchgereicht.
 setlocal
 set "py=%~dp0.venv\Scripts\python.exe"

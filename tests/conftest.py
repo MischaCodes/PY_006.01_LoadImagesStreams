@@ -10,12 +10,6 @@ import tempfile
 os.environ["MWG_DATASPACE"] = tempfile.mkdtemp(prefix="loadimagesstreams-test-data-")
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
-# Wie beim Programmstart: eine vom Snap-VS-Code vererbte Umgebung bereinigen, bevor
-# irgendein Test PySide6 laedt (siehe main.py).
-from main import clean_snap_environment  # noqa: E402
-
-clean_snap_environment()
-
 import functools  # noqa: E402
 import threading  # noqa: E402
 from collections.abc import Iterator  # noqa: E402

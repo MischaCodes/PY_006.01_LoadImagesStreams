@@ -1,6 +1,5 @@
-# Zeilenenden unabhaengig von core.autocrlf: Shell-Skripte laufen unter Linux nur
-# mit LF, Batch-Dateien unter Windows sicher nur mit CRLF.
+# Zeilenenden unabhaengig von core.autocrlf: Batch-Dateien laufen unter Windows sicher
+# nur mit CRLF.
 * text=auto
-*.sh text eol=lf
 *.cmd text eol=crlf
 *.bat text eol=crlf
