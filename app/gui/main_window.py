@@ -37,6 +37,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from app.app_icon import app_icon
 from app.config import SNACKBAR_TIMEOUT_MS
 from app.db.database import connect
 from app.db.repository import Repository
@@ -44,7 +45,6 @@ from app.gui.screens.history_screen import HistoryScreen
 from app.gui.screens.load_screen import LoadScreen
 from app.gui.screens.settings_screen import SettingsScreen
 from app.gui.themes import apply_theme
-from app.gui.themes.tokens import palette
 from app.gui.widgets.common import icon, set_main_window
 from app.gui.widgets.quit_confirm import confirm_quit
 from app.gui.widgets.startup_splash import screen_step
@@ -70,9 +70,9 @@ class MainWindow(QMainWindow):
         Screen-Stack und Statuszeile auf, stellt Theme und Fenstergroesse wieder her.
         ``on_step`` erfaehrt, was gerade geladen wird (Startfenster)."""
         super().__init__()
+        self.setWindowIcon(app_icon())
         step = on_step or (lambda _text: None)
         self.setWindowTitle("LoadImagesStreams")
-        self.setWindowIcon(icon("cloud-download-outline", palette(dark=False).accent))
         self.dark_mode = False
         step("Datenbank wird geöffnet …")
         self.repo = Repository(conn if conn is not None else connect())
