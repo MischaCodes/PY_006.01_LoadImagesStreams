@@ -77,7 +77,7 @@ PARAMS: dict[tuple[str, str], Param] = {
         "Bilder",
         "str",
         "Ordner für Bilder. Ein Name gilt innerhalb des Zielordners, ein voller Pfad "
-        "(/… oder ~/…) wird so verwendet. Leer: direkt in den Zielordner.",
+        "(C:\\… oder ~\\…) wird so verwendet. Leer: direkt in den Zielordner.",
         optional=True,
     ),
     ("ablage", "videos_ordner"): Param(
