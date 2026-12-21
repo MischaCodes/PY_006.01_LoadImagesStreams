@@ -27,6 +27,9 @@ _THEME_MODULES = [
 
 def apply_theme(app: QApplication, *, dark: bool) -> None:
     """Reiht LIGHT_QSS bzw. DARK_QSS aller Theme-Module aneinander, setzt sie als App-Stylesheet."""
+    # Fusion statt des Windows-11-Stils: der zeichnet eine markierte Tabellenzeile
+    # je Zelle als eigenen Kasten mit Akzentstrich.
+    app.setStyle("Fusion")
     attr = "DARK_QSS" if dark else "LIGHT_QSS"
     qss = "\n".join(getattr(module, attr) for module in _THEME_MODULES)
     app.setStyleSheet(qss)

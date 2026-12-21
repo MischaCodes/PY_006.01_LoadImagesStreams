@@ -53,6 +53,12 @@ def main() -> int:
 
     app = QApplication(sys.argv)
     app.setApplicationName("LoadImagesStreams")
+    from app.single_instance import SingleInstance
+
+    guard = SingleInstance("LoadImagesStreams")
+    if not guard.claim():
+        return 0  # die laufende Instanz wurde nach vorn geholt
+
     # Startfenster bis das Hauptfenster steht (mind. 5 s), mit Datenbank daher
     # der Standardhinweis „Daten werden geladen …“.
     splash = show_startup_splash(
@@ -62,6 +68,7 @@ def main() -> int:
 
     window = MainWindow(on_step=splash.step)
     window.show_initial()
+    guard.set_window(window)
     splash.done(window)
     return app.exec()
 

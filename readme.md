@@ -40,3 +40,7 @@ py -m venv .venv
 die Datenbank `loadimagesstreams.db` und standardmäßig die geladenen Dateien (`Ablage/`)
 liegen im Datenordner `~/Dataspace/PY_006.01_LoadImagesStreams/`. Der Ort ist im Screen
 „Einstellungen“ unter „Datenordner“ änderbar.
+
+## Einzelinstanz
+
+Nur eine Instanz je App (app/single_instance.py): ein zweiter Start holt das Fenster der laufenden Instanz nach vorn und beendet sich. Technik: lokaler Server (QLocalServer) je App und Datenordner; `MWG_ALLOW_MULTIPLE=1` schaltet die Sperre ab.

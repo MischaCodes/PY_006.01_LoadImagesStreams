@@ -4,7 +4,7 @@
 |---|---|
 | **Projekt** | LoadImagesStreams |
 | **Dokumenttyp** | Pflichtenheft |
-| **Version** | 1.4 |
+| **Version** | 1.5 |
 | **Datum** | 2026-12-10 |
 | **Autor** | Michael Woog |
 | **Status** | umgesetzt |
@@ -316,6 +316,7 @@ Standardbrowser und Dateimanager über `QDesktopServices`.
 | 1.2 | 2026-12-01 | Nach dem zweiten Test: Einfrieren beim Download behoben (Errors.md Nr. 1), Wiederholung bei HTTP 429/503 (/F51/, Errors.md Nr. 2), Einträge der Fundliste entfernbar, einzeln und in Masse wie in PY_001.01 (/F41/). |
 | 1.3 | 2026-12-01 | Nach dem dritten Test: Status beim neuen Download und für markierte Zeilen löschbar (/F43/), Verlauf mit Umbenennen, Löschen und Vorschaubildern (/F15/, /F17/), Meldung erreichter Höchstwerte (/F25/), Videos immer als mp4 (/F52/–/F54/), getrennte Ordner für Bilder, Videos und Audio (/F45/). |
 | 1.4 | 2026-12-10 | Lauffähig unter Windows 11 (ohne WSL2) und Linux aus demselben Quellbaum. Neu sind die gemeinsame Datei `app/oscompat.py` (unter Windows Unterprozesse ohne Konsolenfenster und mit UTF-8-Ausgabe, Befehlszeilen nach Windows-Regeln), das Startskript `start.cmd` und die VS-Code-Konfiguration für beide Systeme. Die Zeigerdatei des Datenordners liegt unter Windows in `%APPDATA%\MWG\dataspace.ini`. Dateinamen, die einem reservierten Windows-Gerätenamen entsprechen (`CON`, `NUL`, `COM1` …), bekommen ein „_“ vorangestellt. yt-dlp gibt seine Meldungen als UTF-8 aus. Mindestversion ist Python 3.14 (`requires-python`), weil der Code `except A, B:` ohne Klammern verwendet. Der Projektordner beginnt jetzt mit dem dreistelligen Sprachkürzel `PY_` (vorher `P`), ebenso Datenordner, `PROJECT_NAME` und GitHub-Repo. |
+| 1.5 | 2026-12-20 | Nur eine Instanz je App (app/single_instance.py): ein zweiter Start holt das Fenster der laufenden Instanz nach vorn und beendet sich. Technik: lokaler Server (QLocalServer) je App und Datenordner; `MWG_ALLOW_MULTIPLE=1` schaltet die Sperre ab. |
 
 ---
 
